@@ -568,14 +568,6 @@ Artificial Intelligence, Machine Learning, Deep Learning and Generative-AI Enthu
 
 ---
 
-# License
-
-This project is released under the **MIT License**.
-
-See the `LICENSE` file for more information.
-
----
-
 # Acknowledgements
 
 The development of this project was supported by the following open-source libraries and frameworks:
