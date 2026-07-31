@@ -5,7 +5,7 @@ from model import build_model
 # =========================
 # CONFIG
 # =========================
-DATASET_PATH = "client1_data"   # 🔥 Change per client (client1_data, client2_data)
+DATASET_PATH = "client1_data"   #  Change per client (client1_data, client2_data)
 
 IMG_SIZE = 224
 BATCH_SIZE = 32
@@ -47,16 +47,16 @@ model = build_model()
 class PlantClient(fl.client.NumPyClient):
 
     def get_parameters(self, config):
-        print("\n📤 Sending parameters to server")
+        print("\n Sending parameters to server")
         return model.get_weights()
 
     def fit(self, parameters, config):
-        print("\n🔁 Received global model")
+        print("\n Received global model")
 
         # Set global weights
         model.set_weights(parameters)
 
-        print("⚙ Training locally...")
+        print(" Training locally...")
         history = model.fit(
             train_data,
             validation_data=val_data,
@@ -70,7 +70,7 @@ class PlantClient(fl.client.NumPyClient):
         val_acc = float(history.history.get("val_accuracy", [0])[-1])
         val_loss = float(history.history.get("val_loss", [0])[-1])
 
-        print(f"✅ Train Acc: {train_acc:.4f} | Val Acc: {val_acc:.4f}")
+        print(f" Train Acc: {train_acc:.4f} | Val Acc: {val_acc:.4f}")
 
         return (
             model.get_weights(),
@@ -84,19 +84,19 @@ class PlantClient(fl.client.NumPyClient):
         )
 
     def evaluate(self, parameters, config):
-        print("\n📥 Evaluating global model...")
+        print("\n Evaluating global model...")
 
         model.set_weights(parameters)
 
         try:
             loss, acc = model.evaluate(val_data, verbose=0)
 
-            print(f"📊 Eval → Accuracy: {acc:.4f}, Loss: {loss:.4f}")
+            print(f" Eval → Accuracy: {acc:.4f}, Loss: {loss:.4f}")
 
             return loss, len(val_data), {"accuracy": float(acc)}
 
         except Exception as e:
-            print("❌ Evaluation failed:", e)
+            print(" Evaluation failed:", e)
 
             # Return safe fallback (prevents server crash)
             return 0.0, 0, {"accuracy": 0.0}
@@ -105,9 +105,9 @@ class PlantClient(fl.client.NumPyClient):
 # =========================
 # START CLIENT
 # =========================
-print("🚀 Starting Federated Client...")
+print(" Starting Federated Client...")
 
 fl.client.start_numpy_client(
-    server_address="10.138.35.242:8080",   # 🔥 Your ZeroTier Server IP
+    server_address="10.138.35.242:8080",   #  Your ZeroTier Server IP
     client=PlantClient()
 )
