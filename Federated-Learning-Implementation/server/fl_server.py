@@ -43,34 +43,34 @@ def weighted_average(metrics):
 class SaveModelStrategy(fl.server.strategy.FedAvg):
 
     def aggregate_fit(self, server_round, results, failures):
-        # 🔥 Handle no client results
+        #  Handle no client results
         if not results:
-            print("⚠️ No results received from clients")
+            print(" No results received from clients")
             return None
 
         aggregated = super().aggregate_fit(server_round, results, failures)
 
         if aggregated is not None:
-            print("\n💾 Saving Global Federated Model...")
+            print("\n Saving Global Federated Model...")
 
             try:
                 weights = fl.common.parameters_to_ndarrays(aggregated[0])
                 model.set_weights(weights)
 
-                # 🔥 Use modern format
+                #  Use modern format
                 model.save("federated_global_model.keras")
 
-                print("✅ Global model saved successfully")
+                print(" Global model saved successfully")
 
             except Exception as e:
-                print("❌ Error saving model:", e)
+                print(" Error saving model:", e)
 
         return aggregated
 
     def aggregate_evaluate(self, rnd, results, failures):
-        # 🔥 Handle evaluation failures safely
+        #  Handle evaluation failures safely
         if not results:
-            print("⚠️ No evaluation results received from clients")
+            print(" No evaluation results received from clients")
             return None
 
         aggregated = super().aggregate_evaluate(rnd, results, failures)
@@ -89,9 +89,9 @@ class SaveModelStrategy(fl.server.strategy.FedAvg):
                 # Save results
                 pd.DataFrame(fl_history).to_csv("fl_results.csv", index=False)
 
-                print(f"🌍 Round {rnd}: Accuracy={acc:.4f}, Loss={loss:.4f}")
+                print(f" Round {rnd}: Accuracy={acc:.4f}, Loss={loss:.4f}")
             else:
-                print(f"⚠️ Round {rnd}: Accuracy not available")
+                print(f" Round {rnd}: Accuracy not available")
 
         return aggregated
 
@@ -107,7 +107,7 @@ strategy = SaveModelStrategy(
     evaluate_metrics_aggregation_fn=weighted_average,
 )
 
-print("🚀 Federated Server Started on port 8080")
+print(" Federated Server Started on port 8080")
 
 # =========================
 # START SERVER
