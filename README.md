@@ -558,12 +558,6 @@ Large datasets are excluded from the repository due to GitHub storage limitation
 
 ---
 
-# Citation
-
-If you use this project for research or academic purposes, please cite the corresponding project report.
-
----
-
 # Author
 
 **Abhitosh Samal**
